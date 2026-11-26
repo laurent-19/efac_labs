@@ -28,7 +28,8 @@ Refer to the [Lab 1 Documentation](doc/lab1/README.md) for detailed instructions
 - Refer to the [Lab 2 Documentation](LAB2.md) for detailed instructions.
 
 ### Lab 3: Object Tracking
-- Explore object tracking with computer vision using [TagFollower ROS 2](https://github.com/laurent-19/tagfollower_ros2).
+- Refer to the [Lab 3 Documentation](LAB3.md) for detailed instructions.
+- Explore object tracking with computer vision and a Kalman Filter using [TagFollower ROS 2](https://github.com/laurent-19/tagfollower_ros2).
 
 ### Lab 4: Point Cloud Processing
 - Dive into point cloud processing techniques and tools.
