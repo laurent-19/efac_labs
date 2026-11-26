@@ -44,11 +44,15 @@ $$
 
 ## 1. Connect to the Camera
 
+New to the camera? Follow the [Camera Quick Setup](../doc/smartcam/README.md) first: power up, WiFi / Ethernet, SSH, VNC, the ADI demo and the ROS launch files.
+
 Choose **one** of the two connections.
 
 **WiFi hotspot:** connect your PC to the WiFi network `ADI_Smart_Camera` (password `ADI_Smart_Camera`). The camera is at `172.16.1.1`.
 
-**Ethernet cable:** plug the cable directly between the PC and the camera. Both sides pick a `169.254.x.x` address by themselves (no setup needed). Use the name `adi-smart-camera.local`.
+![WiFi Access Point Setup](../doc/smartcam/wifi.png)
+
+**Ethernet cable:** to your local network (the camera gets an IP via DHCP, see the [Quick Setup](../doc/smartcam/README.md)), or directly between the PC and the camera: both sides then pick a `169.254.x.x` address by themselves (no setup needed). In both cases you can use the name `adi-smart-camera.local`.
 
 Check the connection from your PC:
 ```bash
@@ -98,16 +102,22 @@ catkin_make --only-pkg-with-deps kf_simple
 
 Connect to the camera desktop with a VNC viewer: address `adi-smart-camera.local` (or `172.16.1.1`), password `analog`.
 
-Double-click **`kf-simple.sh`** on the desktop and choose **Execute in Terminal**. Or start it over SSH (the windows open on the VNC desktop):
+Double-click **`kf-simple.sh`** on the desktop and choose **Execute in Terminal** (`kf-simple-node.sh` is [Option B](#option-b-node-script-camera--kf--image-view-no-rviz)). Or start it over SSH (the windows open on the VNC desktop):
 ```bash
 ~/Desktop/kf-simple.sh
 ```
+
+![Camera desktop with the kf-simple.sh and kf-simple-node.sh scripts](../doc/lab3/kf_simple_desktop.png)
 
 The script:
 1. starts `roslaunch aditof_roscpp cam_pcl_rviz.launch`: camera node, `rqt_reconfigure`, tf and **RViz** (depth, IR, RGB and point cloud),
 2. switches the depth to **MONO16 in mm** (`dynparam set /aditof_camera_node depth_data_format 0`),
 3. starts the Kalman Filter (`kf_simple.launch start_camera:=false`),
 4. opens `rqt_image_view /kf_simple/image`: camera view with the KF result + KF plot (the raw streams are in RViz).
+
+**RViz** (left: depth, RGB, IR images; centre: point cloud) and the **KF image** (top right: camera view with the centre box and `KF` distance, plot of the last 30 s):
+
+![RViz with the camera streams and rqt_image_view with the KF view](../doc/lab3/kf_simple_rviz_kf_view.png)
 
 **Close the image window to stop everything.** Pass tuning parameters to the script, e.g.:
 ```bash

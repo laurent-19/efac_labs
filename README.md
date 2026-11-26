@@ -30,7 +30,7 @@ Refer to the [Lab 1 Documentation](doc/lab1/README.md) for detailed instructions
 ### Lab 3: Object Tracking
 - Refer to the [Lab 3 Documentation](LAB3.md) for detailed instructions.
 - Explore object tracking with computer vision and a Kalman Filter using [TagFollower ROS 2](https://github.com/laurent-19/tagfollower_ros2).
-- Run a minimal Kalman Filter on the ADI 3D Smart Camera (RGB + depth, ROS 1 Melodic): [kf_simple](kf_simple/README.md).
+- Run a minimal Kalman Filter on the ADI 3D Smart Camera (RGB + depth, ROS 1 Melodic): [kf_simple](kf_simple/README.md). New to the camera? Start with the [Camera Quick Setup](doc/smartcam/README.md).
 
 ### Lab 4: Point Cloud Processing
 - Dive into point cloud processing techniques and tools.
