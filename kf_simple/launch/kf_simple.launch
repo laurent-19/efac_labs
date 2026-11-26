@@ -1,0 +1,20 @@
+<launch>
+  <arg name="start_camera" default="true"/>   <!-- false if the camera node is already running -->
+  <arg name="accel_noise"  default="0.1"/>    <!-- Q: sigma_a [m/s^2] -->
+  <arg name="meas_noise"   default="0.02"/>   <!-- R: sigma_m [m]     -->
+  <arg name="view"         default="false"/>  <!-- open rqt_image_view (needs the desktop / VNC) -->
+
+  <!-- "" = local camera. depth_data_format 0 = MONO16 in mm (default 1 is a colour map) -->
+  <node if="$(arg start_camera)" pkg="aditof_roscpp" type="aditof_camera_node"
+        name="aditof_camera_node" args='""' output="screen">
+    <param name="depth_data_format" value="0"/>
+  </node>
+
+  <node pkg="kf_simple" type="kf_simple_node" name="kf_simple" output="screen">
+    <param name="accel_noise" value="$(arg accel_noise)"/>
+    <param name="meas_noise"  value="$(arg meas_noise)"/>
+  </node>
+
+  <node if="$(arg view)" pkg="rqt_image_view" type="rqt_image_view" name="view"
+        args="/kf_simple/image"/>
+</launch>
